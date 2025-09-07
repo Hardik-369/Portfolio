@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardik Jagannath Kawale - Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Flipbook Library -->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/page-flip/dist/css/page-flip.css">
+    
+    <!-- Animate.css for subtle fade/slide effects -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+    <style>
+        body {
+            background-color: #000000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .page {
+            background-color: #000000;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #333333;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .flipbook-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .page-content {
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+            overflow-y: auto;
+        }
+        
+        .page-number {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            font-size: 0.8rem;
+            color: #cccccc;
+            font-weight: 500;
+        }
+        
+        .project-card {
+            border-left: 3px solid #ffffff;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 0 6px 6px 0;
+            box-shadow: 0 2px 4px rgba(255, 255, 255, 0.05);
+        }
+        
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .skill-category {
+            border-bottom: 2px solid #ffffff;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .contact-link {
+            display: flex;
+            align-items: center;
+            margin: 0.5rem 0;
+            padding: 0.4rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .section-title {
+            border-bottom: 2px solid #ffffff;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            position: relative;
+            font-size: 1.5rem;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: #ffffff;
+        }
+        
+        /* Navigation arrows */
+        .flipbook-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+        
+        .flipbook-nav:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-50%) scale(1.1);
+            opacity: 1;
+        }
+        
+        .flipbook-nav-prev {
+            left: 20px;
+        }
+        
+        .flipbook-nav-next {
+            right: 20px;
+        }
+        
+        /* Professional styling enhancements */
+        .cover-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .cover-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            color: #ffffff;
+            text-align: center;
+        }
+        
+        .contact-info {
+            margin-top: 1.5rem;
+        }
+        
+        .contact-info p {
+            margin: 0.6rem 0;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+        
+        .section-content {
+            line-height: 1.6;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+        
+        .certification-item, .achievement-item, .activity-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #333333;
+        }
+        
+        .certification-item:last-child, .achievement-item:last-child, .activity-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .page-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header i {
+            font-size: 1.5rem;
+            margin-right: 0.8rem;
+            color: #ffffff;
+        }
+        
+        .page-header h2 {
+            margin: 0;
+            color: #ffffff;
+        }
+        
+        /* Page corner effect */
+        .page-corner {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 0 25px 25px;
+            border-color: transparent transparent #111111 transparent;
+            z-index: 1;
+        }
+        
+        /* Progress indicator */
+        .progress-container {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 100;
+        }
+        
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-dot.active {
+            background: #ffffff;
+            transform: scale(1.2);
+        }
+        
+        ul li {
+            color: #ffffff;
+        }
+        
+        a {
+            color: #ffffff;
+        }
+        
+        a:hover {
+            color: #cccccc;
+        }
+        
+        /* Adjustments for flipbook pages */
+        .bg-black {
+            background-color: #111111;
+        }
+        
+        .border-white {
+            border-color: #cccccc;
+        }
+        
+        .text-sm {
+            font-size: 0.8rem;
+        }
+        
+        .text-xs {
+            font-size: 0.7rem;
+        }
+        
+        .p-3 {
+            padding: 0.75rem;
+        }
+        
+        .p-4 {
+            padding: 1rem;
+        }
+        
+        .skill-item {
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+        }
+        
+        .skill-proficiency {
+            display: flex;
+            align-items: center;
+        }
+        
+        .skill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffffff;
+            margin: 0 1px;
+        }
+        
+        .skill-dot.inactive {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="flipbook-container">
+        <!-- Navigation Arrows -->
+        <button class="flipbook-nav flipbook-nav-prev" id="prevButton">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="flipbook-nav flipbook-nav-next" id="nextButton">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <div id="flipbook" class="flipbook">
+            <!-- Cover Page -->
+            <div class="page">
+                <div class="page-content flex flex-col items-center justify-center text-center">
+                    <div class="mb-4">
+                        <div class="w-28 h-28 rounded-full bg-white mx-auto flex items-center justify-center mb-4 border-4 border-black shadow-lg">
+                            <span class="text-4xl">👨‍💻</span>
+                        </div>
+                        <h1 class="cover-title animate__animated animate__fadeInDown">Hardik Jagannath Kawale</h1>
+                        <p class="cover-subtitle animate__animated animate__fadeInUp mt-2">AI Engineer | Data Scientist</p>
+                    </div>
+                    <div class="contact-info animate__animated animate__fadeIn mt-4 w-full max-w-md">
+                        <div class="flex items-center justify-center mb-2">
+                            <i class="fas fa-phone mr-2" style="color: white;"></i>
+                            <span class="font-medium text-sm" style="color: white;">+91-8329717705</span>
+                        </div>
+                        <div class="flex items-center justify-center mb-2">
+                            <i class="fas fa-envelope mr-2" style="color: white;"></i>
+                            <span class="font-medium text-sm" style="color: white;">hardikjk3132006@gmail.com</span>
+                        </div>
+                        <div class="flex items-center justify-center mb-2">
+                            <i class="fab fa-linkedin mr-2" style="color: white;"></i>
+                            <span class="font-medium text-sm" style="color: white;">linkedin.com/in/hardikkawale</span>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <i class="fab fa-github mr-2" style="color: white;"></i>
+                            <span class="font-medium text-sm" style="color: white;">github.com/Hardik-369</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex space-x-4">
+                        <div class="text-center">
+                            <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center mx-auto mb-1 border-2 border-black">
+                                <span class="text-xl">🤖</span>
+                            </div>
+                            <p class="text-xs font-medium">AI</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center mx-auto mb-1 border-2 border-black">
+                                <span class="text-xl">📊</span>
+                            </div>
+                            <p class="text-xs font-medium">Data</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center mx-auto mb-1 border-2 border-black">
+                                <span class="text-xl">💻</span>
+                            </div>
+                            <p class="text-xs font-medium">Code</p>
+                        </div>
+                    </div>
+                    <div class="page-number">1</div>
+                </div>
+            </div>
+            
+            <!-- Career Objective -->
+            <div class="page">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-bullseye"></i>
+                        <h2 class="text-xl font-bold section-title">Career Objective</h2>
+                    </div>
+                    <div class="section-content flex-grow mt-3">
+                        <div class="bg-black p-3 rounded-lg border border-white mb-3">
+                            <p class="mb-2 text-sm">To leverage my expertise in artificial intelligence and data science to develop innovative solutions that address real-world challenges. I aim to contribute to cutting-edge projects in machine learning, natural language processing, and AI-driven applications while continuously expanding my knowledge in emerging technologies.</p>
+                            <p class="text-sm">Seeking opportunities to work with a dynamic team where I can apply my technical skills and creativity to build impactful AI solutions.</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 gap-3 mt-3">
+                            <div class="bg-black p-2 rounded-lg border border-white">
+                                <div class="flex items-center mb-1">
+                                    <i class="fas fa-rocket mr-1 text-sm"></i>
+                                    <h3 class="font-bold text-sm">Innovation Focus</h3>
+                                </div>
+                                <p class="text-xs">Driving technological advancement through creative problem-solving and cutting-edge AI implementations.</p>
+                            </div>
+                            
+                            <div class="bg-black p-2 rounded-lg border border-white">
+                                <div class="flex items-center mb-1">
+                                    <i class="fas fa-users mr-1 text-sm"></i>
+                                    <h3 class="font-bold text-sm">Team Collaboration</h3>
+                                </div>
+                                <p class="text-xs">Thriving in collaborative environments to build solutions that make a meaningful impact.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3 bg-black p-2 rounded-lg border border-white">
+                            <h3 class="font-bold mb-1 flex items-center text-sm">
+                                <i class="fas fa-chart-line mr-1"></i>
+                                Professional Growth Path
+                            </h3>
+                            <div class="flex items-center justify-between">
+                                <div class="text-center">
+                                    <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center mx-auto mb-1">
+                                        <span class="text-black font-bold text-[8px]">1</span>
+                                    </div>
+                                    <p class="text-[10px]">AI Research</p>
+                                </div>
+                                <div class="flex-1 mx-1 h-px bg-white"></div>
+                                <div class="text-center">
+                                    <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center mx-auto mb-1">
+                                        <span class="text-black font-bold text-[8px]">2</span>
+                                    </div>
+                                    <p class="text-[10px]">ML Engineering</p>
+                                </div>
+                                <div class="flex-1 mx-1 h-px bg-white"></div>
+                                <div class="text-center">
+                                    <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center mx-auto mb-1">
+                                        <span class="text-black font-bold text-[8px]">3</span>
+                                    </div>
+                                    <p class="text-[10px]">AI Leadership</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-number">2</div>
+                </div>
+            </div>
+            
+            <!-- Education -->
+            <div class="page">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h2 class="text-xl font-bold section-title">Education</h2>
+                    </div>
+                    <div class="section-content flex-grow mt-3">
+                        <div class="bg-black p-3 rounded-lg border border-white mb-3">
+                            <div class="flex items-start mb-2">
+                                <span class="text-xl mr-2">📚</span>
+                                <div>
+                                    <h3 class="font-bold text-sm">Yashoda Technical Campus, Satara</h3>
+                                    <p class="italic text-xs">2022 – Present</p>
+                                    <p class="font-medium text-xs">B.Tech in Artificial Intelligence and Data Science</p>
+                                </div>
+                            </div>
+                            <p class="mt-1 pl-7 text-xs">Relevant Coursework: Machine Learning, Deep Learning, Natural Language Processing, Computer Vision, Data Mining, Statistics</p>
+                        </div>
+                        
+                        <div class="bg-black p-3 rounded-lg border border-white mb-3">
+                            <div class="flex items-start mb-2">
+                                <span class="text-xl mr-2">📖</span>
+                                <div>
+                                    <h3 class="font-bold text-sm">Higher Secondary Certificate (HSC)</h3>
+                                    <p class="italic text-xs">2020 – 2022</p>
+                                    <p class="font-medium text-xs">Science Stream</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-3 mt-3">
+                            <div class="bg-black p-2 rounded-lg border border-white hover:border-white transition-all duration-300 transform hover:scale-105">
+                                <div class="text-center">
+                                    <span class="text-xl mb-1 block">🏆</span>
+                                    <h3 class="font-bold text-center text-xs">Academic Excellence</h3>
+                                    <p class="text-[9px] mt-1 text-center">Consistent high performance in technical subjects</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-black p-2 rounded-lg border border-white hover:border-white transition-all duration-300 transform hover:scale-105">
+                                <div class="text-center">
+                                    <span class="text-xl mb-1 block">🔍</span>
+                                    <h3 class="font-bold text-center text-xs">Research Focus</h3>
+                                    <p class="text-[9px] mt-1 text-center">Active participation in AI research projects</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3 bg-black p-2 rounded-lg border border-white">
+                            <h3 class="font-bold mb-1 flex items-center text-sm">
+                                <span class="text-sm mr-1">📊</span>
+                                <span>Academic Progress</span>
+                            </h3>
+                            <div class="space-y-1">
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-1">
+                                        <span>Current CGPA: 8.7/10</span>
+                                        <span>2024-25</span>
+                                    </div>
+                                    <div class="w-full bg-gray-700 rounded-full h-1.5">
+                                        <div class="bg-white h-1.5 rounded-full" style="width: 87%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-1">
+                                        <span>HSC Percentage: 89%</span>
+                                        <span>2022</span>
+                                    </div>
+                                    <div class="w-full bg-gray-700 rounded-full h-1.5">
+                                        <div class="bg-white h-1.5 rounded-full" style="width: 89%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-number">3</div>
+                </div>
+            </div>
+            
+            <!-- Technical Skills -->
+            <div class="page">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-laptop-code"></i>
+                        <h2 class="text-xl font-bold section-title">Technical Skills</h2>
+                    </div>
+                    <div class="skill-grid section-content flex-grow mt-3">
+                        <div class="bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-105 hover:shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+                            <h3 class="font-bold skill-category flex items-center text-sm">
+                                <span class="text-sm mr-1">💻</span>
+                                <span>Programming Languages</span>
+                            </h3>
+                            <ul class="list-disc list-inside mt-1 space-y-1">
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">Python</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">JavaScript</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">C++</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">SQL</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-105 hover:shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+                            <h3 class="font-bold skill-category flex items-center text-sm">
+                                <span class="text-sm mr-1">🤖</span>
+                                <span>AI & Machine Learning</span>
+                            </h3>
+                            <ul class="list-disc list-inside mt-1 space-y-1">
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">OpenAI API</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">Claude API</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">Hugging Face</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">LangChain</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">TensorFlow</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">PyTorch</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-105 hover:shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+                            <h3 class="font-bold skill-category flex items-center text-sm">
+                                <span class="text-sm mr-1">🔧</span>
+                                <span>Frameworks & Libraries</span>
+                            </h3>
+                            <ul class="list-disc list-inside mt-1 space-y-1">
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">FastAPI</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">Flask</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">Streamlit</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">NumPy</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">Pandas</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">Scikit-learn</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-105 hover:shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+                            <h3 class="font-bold skill-category flex items-center text-sm">
+                                <span class="text-sm mr-1">🛠️</span>
+                                <span>Tools & Technologies</span>
+                            </h3>
+                            <ul class="list-disc list-inside mt-1 space-y-1">
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">Docker</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">REST APIs</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">Git</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">Postman</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">VS Code</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                                <li class="flex justify-between items-center skill-item text-xs">
+                                    <span class="group-hover:underline">Jupyter Notebook</span>
+                                    <div class="skill-proficiency">
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot"></div>
+                                        <div class="skill-dot inactive"></div>
+                                        <div class="skill-dot inactive"></div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="page-number">4</div>
+                </div>
+            </div>
+            
+            <!-- Projects -->
+            <div class="page">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-project-diagram"></i>
+                        <h2 class="text-xl font-bold section-title">Projects</h2>
+                    </div>
+                    <div class="section-content flex-grow mt-3 space-y-2">
+                        <!-- Project 1 -->
+                        <div class="project-card bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start mb-1">
+                                <span class="text-lg mr-1">🔍</span>
+                                <div class="flex-grow">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="font-bold text-sm">Real-Time Job Board (2025)</h3>
+                                            <p class="font-medium text-xs">AI-driven job fetching & ranking tool.</p>
+                                        </div>
+                                        <a href="https://github.com/Hardik-369" target="_blank" class="text-white hover:text-gray-300">
+                                            <i class="fab fa-github text-xs"></i>
+                                        </a>
+                                    </div>
+                                    <ul class="list-disc list-inside mt-1 space-y-1 text-[10px]">
+                                        <li>Developed intelligent job board aggregating listings</li>
+                                        <li>Implemented ML algorithms for ranking positions</li>
+                                        <li>Used web scraping for real-time job data</li>
+                                        <li>Created personalized job recommendations</li>
+                                    </ul>
+                                    <p class="mt-1 text-[10px]"><span class="font-semibold">Technologies:</span> Python, Flask, Scikit-learn, Selenium, PostgreSQL</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 2 -->
+                        <div class="project-card bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start mb-1">
+                                <span class="text-lg mr-1">💳</span>
+                                <div class="flex-grow">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="font-bold text-sm">CardWise (2025)</h3>
+                                            <p class="font-medium text-xs">AI-powered credit card recommendation system.</p>
+                                        </div>
+                                        <a href="https://github.com/Hardik-369" target="_blank" class="text-white hover:text-gray-300">
+                                            <i class="fab fa-github text-xs"></i>
+                                        </a>
+                                    </div>
+                                    <ul class="list-disc list-inside mt-1 space-y-1 text-[10px]">
+                                        <li>Created personalized credit card recommendation engine</li>
+                                        <li>Analyzed user spending patterns and financial goals</li>
+                                        <li>Implemented decision tree algorithms for card matching</li>
+                                        <li>Designed intuitive user interface</li>
+                                    </ul>
+                                    <p class="mt-1 text-[10px]"><span class="font-semibold">Technologies:</span> Python, Streamlit, Pandas, Scikit-learn, Plotly</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 3 -->
+                        <div class="project-card bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start mb-1">
+                                <span class="text-lg mr-1">🛡️</span>
+                                <div class="flex-grow">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="font-bold text-sm">Web Security Scanner (2025)</h3>
+                                            <p class="font-medium text-xs">Automated vulnerability scanning with AI + Nmap.</p>
+                                        </div>
+                                        <a href="https://github.com/Hardik-369" target="_blank" class="text-white hover:text-gray-300">
+                                            <i class="fab fa-github text-xs"></i>
+                                        </a>
+                                    </div>
+                                    <ul class="list-disc list-inside mt-1 space-y-1 text-[10px]">
+                                        <li>Built intelligent web security scanner</li>
+                                        <li>Combined network scanning tools with machine learning</li>
+                                        <li>Identified vulnerabilities in web applications</li>
+                                        <li>Implemented automated reporting system</li>
+                                    </ul>
+                                    <p class="mt-1 text-[10px]"><span class="font-semibold">Technologies:</span> Python, Nmap, Scikit-learn, Flask, BeautifulSoup</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-number">5</div>
+                </div>
+            </div>
+            
+            <!-- Certifications -->
+            <div class="page">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-certificate"></i>
+                        <h2 class="text-xl font-bold section-title">Certifications</h2>
+                    </div>
+                    <div class="section-content flex-grow mt-3 space-y-2">
+                        <div class="certification-item bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start">
+                                <span class="text-lg mr-1">🧠</span>
+                                <div class="flex-grow">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="font-bold text-sm">AI Fluency</h3>
+                                            <p class="italic text-xs">Anthropic, 2025</p>
+                                        </div>
+                                        <a href="https://www.linkedin.com/in/hardikkawale/" target="_blank" class="text-white hover:text-gray-300 text-[10px]">
+                                            <i class="fab fa-linkedin mr-1"></i> View
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="certification-item bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start">
+                                <span class="text-lg mr-1">⚖️</span>
+                                <div class="flex-grow">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="font-bold text-sm">Ethics in AI & Data Science</h3>
+                                            <p class="italic text-xs">Linux Foundation, 2025</p>
+                                        </div>
+                                        <a href="https://www.linkedin.com/in/hardikkawale/" target="_blank" class="text-white hover:text-gray-300 text-[10px]">
+                                            <i class="fab fa-linkedin mr-1"></i> View
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="certification-item bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start">
+                                <span class="text-lg mr-1">✍️</span>
+                                <div class="flex-grow">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="font-bold text-sm">Prompt Engineering</h3>
+                                            <p class="italic text-xs">Columbia+, 2025</p>
+                                        </div>
+                                        <a href="https://www.linkedin.com/in/hardikkawale/" target="_blank" class="text-white hover:text-gray-300 text-[10px]">
+                                            <i class="fab fa-linkedin mr-1"></i> View
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="certification-item bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start">
+                                <span class="text-lg mr-1">💻</span>
+                                <div class="flex-grow">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="font-bold text-sm">Claude Code In Action</h3>
+                                            <p class="italic text-xs">Anthropic, 2025</p>
+                                        </div>
+                                        <a href="https://www.linkedin.com/in/hardikkawale/" target="_blank" class="text-white hover:text-gray-300 text-[10px]">
+                                            <i class="fab fa-linkedin mr-1"></i> View
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="certification-item bg-black p-2 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start">
+                                <span class="text-lg mr-1">🤖</span>
+                                <div class="flex-grow">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="font-bold text-sm">Machine Learning Specialization</h3>
+                                            <p class="italic text-xs">Coursera, 2024</p>
+                                        </div>
+                                        <a href="https://www.linkedin.com/in/hardikkawale/" target="_blank" class="text-white hover:text-gray-300 text-[10px]">
+                                            <i class="fab fa-linkedin mr-1"></i> View
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-number">6</div>
+                </div>
+            </div>
+            
+            <!-- Achievements -->
+            <div class="page">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-trophy"></i>
+                        <h2 class="text-xl font-bold section-title">Achievements</h2>
+                    </div>
+                    <div class="section-content flex-grow mt-3 space-y-3">
+                        <div class="achievement-item bg-black p-3 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start mb-2">
+                                <span class="text-xl mr-2">🥇</span>
+                                <div>
+                                    <h3 class="font-bold text-sm">1st Prize – AI Domain</h3>
+                                    <p class="italic text-xs">QHills Hackathon, 2025</p>
+                                    <p class="mt-1 text-xs">Won first prize for developing an innovative AI solution in a competitive hackathon environment.</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center mt-2 pt-2 border-t border-gray-600">
+                                <span class="text-[10px] bg-white text-black px-1 py-0.5 rounded">Competition</span>
+                                <div class="flex space-x-1">
+                                    <span class="w-2 h-2 bg-white rounded-full"></span>
+                                    <span class="w-2 h-2 bg-white rounded-full"></span>
+                                    <span class="w-2 h-2 bg-white rounded-full"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="achievement-item bg-black p-3 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start mb-2">
+                                <span class="text-xl mr-2">🚀</span>
+                                <div>
+                                    <h3 class="font-bold text-sm">"Chat with GitHub Repo" Project</h3>
+                                    <p class="mt-1 text-xs">Created an AI-powered tool that allows users to interact with GitHub repositories through natural language queries.</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center mt-2 pt-2 border-t border-gray-600">
+                                <span class="text-[10px] bg-white text-black px-1 py-0.5 rounded">Innovation</span>
+                                <div class="flex space-x-1">
+                                    <span class="w-2 h-2 bg-white rounded-full"></span>
+                                    <span class="w-2 h-2 bg-white rounded-full"></span>
+                                    <span class="w-2 h-2 bg-white rounded-full opacity-30"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="achievement-item bg-black p-3 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start mb-2">
+                                <span class="text-xl mr-2">🏆</span>
+                                <div>
+                                    <h3 class="font-bold text-sm">Academic Excellence Award</h3>
+                                    <p class="italic text-xs">Yashoda Technical Campus, 2023</p>
+                                    <p class="mt-1 text-xs">Recognized for outstanding academic performance in the field of Artificial Intelligence and Data Science.</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center mt-2 pt-2 border-t border-gray-600">
+                                <span class="text-[10px] bg-white text-black px-1 py-0.5 rounded">Academic</span>
+                                <div class="flex space-x-1">
+                                    <span class="w-2 h-2 bg-white rounded-full"></span>
+                                    <span class="w-2 h-2 bg-white rounded-full"></span>
+                                    <span class="w-2 h-2 bg-white rounded-full"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-number">7</div>
+                </div>
+            </div>
+            
+            <!-- Extracurricular Activities -->
+            <div class="page">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-running"></i>
+                        <h2 class="text-xl font-bold section-title">Extracurricular Activities</h2>
+                    </div>
+                    <div class="section-content flex-grow mt-3">
+                        <div class="activity-item bg-black p-3 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+                            <div class="flex items-start mb-2">
+                                <span class="text-lg mr-2">🎤</span>
+                                <div>
+                                    <h3 class="font-bold text-sm">Debating Club</h3>
+                                    <p class="italic text-xs">Active Member</p>
+                                    <p class="mt-1 text-xs">Participated in various inter-college debates, enhancing public speaking and critical thinking skills. Won 1st place in the annual college debate competition.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-1 mt-2">
+                                <span class="px-1 py-0.5 bg-white text-black text-[9px] font-medium rounded">Public Speaking</span>
+                                <span class="px-1 py-0.5 bg-white text-black text-[9px] font-medium rounded">Critical Thinking</span>
+                                <span class="px-1 py-0.5 bg-white text-black text-[9px] font-medium rounded">Leadership</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item bg-black p-3 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_10px_rgba(255,255,255,0.3)] mt-3">
+                            <div class="flex items-start mb-2">
+                                <span class="text-lg mr-2">⚽</span>
+                                <div>
+                                    <h3 class="font-bold text-sm">College Football Team</h3>
+                                    <p class="italic text-xs">Team Captain (2023-2024)</p>
+                                    <p class="mt-1 text-xs">Led the team in district-level competitions. Developed teamwork, discipline, and strategic planning abilities through regular training and matches.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-1 mt-2">
+                                <span class="px-1 py-0.5 bg-white text-black text-[9px] font-medium rounded">Teamwork</span>
+                                <span class="px-1 py-0.5 bg-white text-black text-[9px] font-medium rounded">Discipline</span>
+                                <span class="px-1 py-0.5 bg-white text-black text-[9px] font-medium rounded">Strategy</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item bg-black p-3 rounded-lg border-2 border-white hover:border-white transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_10px_rgba(255,255,255,0.3)] mt-3">
+                            <div class="flex items-start mb-2">
+                                <span class="text-lg mr-2"> volunte</span>
+                                <div>
+                                    <h3 class="font-bold text-sm">Community Volunteering</h3>
+                                    <p class="italic text-xs">Regular Volunteer</p>
+                                    <p class="mt-1 text-xs">Participated in local community service initiatives including teaching underprivileged children and organizing cleanliness drives.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-1 mt-2">
+                                <span class="px-1 py-0.5 bg-white text-black text-[9px] font-medium rounded">Social Responsibility</span>
+                                <span class="px-1 py-0.5 bg-white text-black text-[9px] font-medium rounded">Teaching</span>
+                                <span class="px-1 py-0.5 bg-white text-black text-[9px] font-medium rounded">Organization</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 bg-black p-3 rounded-lg border-2 border-white">
+                            <h3 class="font-bold mb-2 flex items-center text-sm">
+                                <span class="text-sm mr-1">🌟</span>
+                                <span>Personal Development Journey</span>
+                            </h3>
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="p-2 bg-black border border-white rounded-lg hover:bg-white hover:text-black transition-all duration-300 cursor-pointer">
+                                    <div class="text-lg mb-1">💪</div>
+                                    <p class="text-[10px] font-medium">Resilience</p>
+                                </div>
+                                <div class="p-2 bg-black border border-white rounded-lg hover:bg-white hover:text-black transition-all duration-300 cursor-pointer">
+                                    <div class="text-lg mb-1">🤝</div>
+                                    <p class="text-[10px] font-medium">Networking</p>
+                                </div>
+                                <div class="p-2 bg-black border border-white rounded-lg hover:bg-white hover:text-black transition-all duration-300 cursor-pointer">
+                                    <div class="text-lg mb-1">🎯</div>
+                                    <p class="text-[10px] font-medium">Goal Setting</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-number">8</div>
+                </div>
+            </div>
+            
+            <!-- Contact -->
+            <div class="page">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-address-book"></i>
+                        <h2 class="text-xl font-bold section-title">Contact</h2>
+                    </div>
+                    <div class="section-content flex-grow mt-3 flex flex-col justify-between">
+                        <div>
+                            <div class="bg-black p-3 rounded-lg border-2 border-white mb-3">
+                                <h3 class="text-sm font-bold mb-2 flex items-center">
+                                    <span class="text-sm mr-1">📧</span>
+                                    <span>Get In Touch</span>
+                                </h3>
+                                <p class="mb-3 text-xs">I'm always open to discussing new opportunities, creative projects, or potential collaborations.</p>
+                                <div class="space-y-2">
+                                    <div class="flex items-center text-xs">
+                                        <i class="fas fa-phone mr-2"></i>
+                                        <span>+91-8329717705</span>
+                                    </div>
+                                    <div class="flex items-center text-xs">
+                                        <i class="fas fa-envelope mr-2"></i>
+                                        <span>hardikjk3132006@gmail.com</span>
+                                    </div>
+                                    <div class="flex items-center text-xs">
+                                        <i class="fab fa-linkedin mr-2"></i>
+                                        <span>linkedin.com/in/hardikkawale</span>
+                                    </div>
+                                    <div class="flex items-center text-xs">
+                                        <i class="fab fa-github mr-2"></i>
+                                        <span>github.com/Hardik-369</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-black p-3 rounded-lg border-2 border-white">
+                                <h3 class="text-sm font-bold mb-2 flex items-center">
+                                    <span class="text-sm mr-1">🚀</span>
+                                    <span>Quick Response</span>
+                                </h3>
+                                <p class="mb-2 text-xs">Send me a message and I'll get back to you within 24 hours!</p>
+                                <div class="relative">
+                                    <input type="text" placeholder="Your message..." class="w-full p-2 bg-black border border-white rounded-lg focus:outline-none focus:ring-1 focus:ring-white text-xs">
+                                    <button class="absolute right-1 top-1/2 transform -translate-y-1/2 bg-white text-black px-3 py-0.5 rounded-lg hover:bg-gray-200 transition-colors text-xs">
+                                        Send
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 text-center">
+                            <div class="inline-flex space-x-3">
+                                <a href="https://linkedin.com/in/hardikkawale" target="_blank" class="w-10 h-10 rounded-full bg-black border-2 border-white flex items-center justify-center hover:bg-white hover:text-black transition-all duration-300 transform hover:scale-110">
+                                    <i class="fab fa-linkedin text-sm"></i>
+                                </a>
+                                <a href="https://github.com/Hardik-369" target="_blank" class="w-10 h-10 rounded-full bg-black border-2 border-white flex items-center justify-center hover:bg-white hover:text-black transition-all duration-300 transform hover:scale-110">
+                                    <i class="fab fa-github text-sm"></i>
+                                </a>
+                                <a href="mailto:hardikjk3132006@gmail.com" class="w-10 h-10 rounded-full bg-black border-2 border-white flex items-center justify-center hover:bg-white hover:text-black transition-all duration-300 transform hover:scale-110">
+                                    <i class="fas fa-envelope text-sm"></i>
+                                </a>
+                            </div>
+                            <p class="mt-3 text-[10px]">© 2024 Hardik Jagannath Kawale. All rights reserved.</p>
+                        </div>
+                    </div>
+                    <div class="page-number">9</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize flipbook
+        const pageFlip = new St.PageFlip(document.getElementById('flipbook'), {
+            width: 500,
+            height: 700,
+            flippingTime: 1000,
+            usePortrait: false,
+            useBoxShadow: true,
+            swipeDistance: 50,
+            showCover: true,
+            mobileScrollSupport: true,
+            size: 'fixed',
+            minWidth: 300,
+            maxWidth: 1200,
+            minHeight: 400,
+            maxHeight: 1800,
+            clickEventForward: true,
+            useMouseEvents: true,
+            disableFlipByClick: false,
+            showPageCorners: true
+        });
+
+        // Load pages
+        pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+        
+        // Navigation buttons
+        document.getElementById('nextButton').addEventListener('click', () => {
+            pageFlip.flipNext();
+        });
+        
+        document.getElementById('prevButton').addEventListener('click', () => {
+            pageFlip.flipPrev();
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                pageFlip.flipNext();
+            } else if (e.key === 'ArrowLeft') {
+                pageFlip.flipPrev();
+            }
+        });
+        
+        // Update progress dots
+        pageFlip.on('flip', (e) => {
+            updateProgress(e.data);
+        });
+        
+        pageFlip.on('changeOrientation', (e) => {
+            updateProgress(e.data);
+        });
+        
+        function updateProgress(data) {
+            const dots = document.querySelectorAll('.progress-dot');
+            dots.forEach((dot, index) => {
+                if (index <= data.page) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        // Initialize progress dots
+        window.addEventListener('load', () => {
+            const totalPages = document.querySelectorAll('.page').length;
+            const progressContainer = document.querySelector('.progress-container');
+            
+            for (let i = 0; i < totalPages; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('progress-dot');
+                if (i === 0) dot.classList.add('active');
+                progressContainer.appendChild(dot);
+            }
+        });
+    </script>
+</body>
+</html>
